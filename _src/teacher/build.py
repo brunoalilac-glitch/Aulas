@@ -27,5 +27,7 @@ theme=r('terra.css') if os.path.exists(os.path.join(D,'terra.css')) else ''
 fonts='<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500..800&family=Inter:wght@400;500;600;700;800&display=swap">'
 if theme: head=head.replace('</head>', '<style id="terra">\n'+theme+'\n</style></head>') if '</head>' in head else head+'<style id="terra">\n'+theme+'\n</style>'
 from patches import apply
+FAV=open(os.path.join(D,'favicon.uri')).read()
+head=re.sub(r'<link rel="(?:shortcut )?icon"[^>]*>','',head).replace('</head>','<link rel="icon" type="image/png" id="brand-favicon" href="'+FAV+'"></head>',1)
 out=head+'<script>'+apply(r('bundle.js'))+('\n'+r('terra.js') if os.path.exists(os.path.join(D,'terra.js')) else '')+'</script>'+r('tail.html')
 os.makedirs(os.path.join(D,'dist'),exist_ok=True); open(os.path.join(D,'dist','index.html'),'w').write(out); print(len(out))
