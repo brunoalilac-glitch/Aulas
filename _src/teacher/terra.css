@@ -1,0 +1,46 @@
+/* ===== Terra theme layer (Start it · Bruno Vieira) =====
+   Café #1E1410 · Terracota #B4532A · Mata #2F5D50 · Areia #EFE4D8 · Papel #FBF6F0
+   Titles: Fraunces · Text: Inter. Applied over the original CSS. */
+:root {
+  --ink: #1E1410; --ink2: #4A3A30; --mut: #7A6658; --line: #EADFD3; --paper: #FBF6F0; --card: #FFFFFF; --bg: #F3EAE0;
+  --blue: #B4532A; --navy: #1E1410; --yellow: #E8A87C; --ok: #2F7D5B; --no: #B3362B;
+  --c-warm: #C2562C; --c-words: #B9822E; --c-watch: #7A5C8E; --c-lang: #2F6B8F; --c-prac: #2F7D72; --c-read: #2F5D50; --c-speak: #B5487A; --c-wrap: #1E1410;
+  --disp: Fraunces, Georgia, serif;
+  font-family: Inter, system-ui, sans-serif;
+}
+body { font-family: Inter, system-ui, sans-serif; }
+h1, h2, h3, .disp { font-family: var(--disp); font-weight: 600; letter-spacing: -.015em; }
+body.dkh { --ink: #F6EEE7; --ink2: #D9C8BA; --mut: #A8927F; --line: #3A2C23; --paper: #1F1611; --card: #261B15; --bg: #17100C; background: #17100C; color: #F6EEE7; }
+
+/* wordmark: arch + "start it" in the brand serif */
+.wordmark { font-family: Fraunces, Georgia, serif; font-weight: 600; letter-spacing: -.01em; gap: .3em; text-transform: lowercase; }
+.wordmark::before { content: ""; width: .78em; height: 1em; flex: none; background: #B4532A; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 132 170'%3E%3Cpath d='M8 170V66a58 58 0 0 1 116 0v104H98V82a32 32 0 0 0-64 0v88z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 132 170'%3E%3Cpath d='M8 170V66a58 58 0 0 1 116 0v104H98V82a32 32 0 0 0-64 0v88z'/%3E%3C/svg%3E") center / contain no-repeat; transform: translateY(-.04em); }
+.wordmark .it { background: none; color: inherit; transform: none; padding: 0; border-radius: 0; }
+.chip.t, body.dkh .chip.t { background: #B4532A; color: #FFFFFF; }
+
+/* primary buttons: terracotta, white text */
+.mini.go, .btn.p, body.dkh .mini.go, body.dkh .btn.p, .play { background: #B4532A; color: #FFFFFF; }
+.mini.go:hover, .btn.p:hover, .play:hover { background: #963F1C; }
+body.dkh .lvt.on, .lvt.on { background: #B4532A; border-color: #B4532A; color: #FFFFFF; }
+body.dkh .lvt.on small, .lvt.on small { color: rgba(255,255,255,.8); }
+body.dkh .prog i, .prog i { background: #E3B58F; }
+
+/* home hero card: mata green, not blue */
+.hcard, body.dkh .hcard { background: #2F5D50; color: #FBF6F0; }
+.hcard p, .hcard h1 { color: #FBF6F0; }
+.hcard .cont { background: rgba(251,246,240,.12); }
+
+/* softer cards, no heavy shadows */
+.lc, .stud, .frow, .search, .ibtn { box-shadow: none; }
+body.dkh .search, body.dkh .ibtn, body.dkh .stud, body.dkh .lvt, body.dkh .lc, body.dkh .frow, body.dkh .dlg .box { background: #241A14; color: #F6EEE7; }
+body.dkh .mini, body.dkh .btn, body.dkh .keys kbd { background: #2E221B; color: #F6EEE7; }
+body.dkh .mini:hover { background: #3A2C23; }
+body.dkh .htop { background: linear-gradient(#17100C 70%, rgba(23,16,12,0)); }
+body.dkh .rbtn { background: #3A2216; color: #F0C9A5; }
+.rbtn { background: #F6E6DA; color: #8F3E1D; }
+/* slides: editorial serif titles */
+.w2 h2 { font-family: Fraunces, Georgia, serif; font-weight: 600; letter-spacing: -.02em; }
+.w2 h1, .c2cover h1 { font-family: Fraunces, Georgia, serif; font-weight: 600; letter-spacing: -.025em; }
+.cvl h1 { font-family: Fraunces, Georgia, serif; font-weight: 600; letter-spacing: -.025em; }
+svg.ti { vertical-align: -0.2em; flex: none; }
+.ibtn { display: inline-flex; align-items: center; justify-content: center; color: var(--ink); }

@@ -1,0 +1,33 @@
+/* ===== Terra theme layer for the student app (Start it · Bruno Vieira) ===== */
+:root {
+  --bg: #F3EAE0; --bg-2: #EFE4D8; --surface: #FFFFFF; --surface-2: #FBF6F0; --surface-3: #F3EAE0;
+  --ink: #1E1410; --ink-2: #3A2A20; --muted: #6B574A; --line: #EADFD3; --line-2: #DCCBBD;
+  --brand: #B4532A; --brand-2: #C8643A; --brand-deep: #1E1410; --brand-ink: #FFFFFF; --brand-soft: #F6E6DA;
+  --spark: #C98A2E; --spark-2: #E3B58F; --spark-ink: #2A1710; --spark-soft: #F8ECD6;
+  --good: #2F7D5B; --good-soft: #E1EFE6; --bad: #B3362B; --bad-soft: #F8E3DE; --warn: #8A5A1C; --warn-soft: #F8ECD6;
+  --glow-a: rgba(180,83,42,.12); --glow-b: rgba(47,93,80,.10);
+  --shadow-sm: 0 1px 2px rgba(30,20,16,.06), 0 2px 8px rgba(30,20,16,.05);
+  --shadow: 0 1px 2px rgba(30,20,16,.05), 0 10px 30px -10px rgba(30,20,16,.16);
+  --shadow-lg: 0 24px 60px -24px rgba(30,20,16,.38);
+  --lv-A0: #B3402A; --lv-A1: #C2562C; --lv-A2: #C9962F; --lv-B1: #2F7D5B; --lv-B2: #2F6B8F; --lv-C1: #7A5C8E;
+  --lv2-A0: #8F2F1E; --lv2-A1: #963F1C; --lv2-A2: #A9771C; --lv2-B1: #2F5D50; --lv2-B2: #23506B; --lv2-C1: #5C4470;
+  --on-A2: #2A1710;
+  --hero-a: #1E1410; --hero-b: #2F5D50; --hero-c: #B4532A;
+  --f-display: Fraunces, Georgia, serif;
+  --f-body: Inter, "Segoe UI", system-ui, sans-serif;
+}
+[data-theme="dark"] {
+  --bg: #17100C; --bg-2: #1F1611; --surface: #241A14; --surface-2: #2A1F18; --surface-3: #2E221B; --ink: #F6EEE7; --ink-2: #D9C8BA; --muted: #A8927F; --line: #3A2C23; --line-2: #4A382D;
+  --brand: #E39A72; --brand-2: #EDB290; --brand-deep: #0F0A07; --brand-ink: #1E1410; --brand-soft: #3A2216;
+  --spark: #E3B04F; --spark-2: #F0CF8A; --spark-ink: #2A1710; --spark-soft: #3A2A14;
+  --good: #7FC4A2; --good-soft: #17302A; --glow-a: rgba(227,154,114,.10); --glow-b: rgba(127,196,162,.06);
+  --lv-A0: #E07A5F; --lv-A1: #E39A72; --lv-A2: #E3B04F; --lv-B1: #7FC4A2; --lv-B2: #7FB0CF; --lv-C1: #B9A0CB;
+}
+h1, h2, h3 { font-weight: 600; letter-spacing: -.015em; }
+.wordmark { font-weight: 600; letter-spacing: -.01em; gap: .28em; text-transform: lowercase; }
+.wordmark::before { content: ""; width: .74em; height: .95em; flex: none; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 132 170'%3E%3Cpath d='M8 170V66a58 58 0 0 1 116 0v104H98V82a32 32 0 0 0-64 0v88z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 132 170'%3E%3Cpath d='M8 170V66a58 58 0 0 1 116 0v104H98V82a32 32 0 0 0-64 0v88z'/%3E%3C/svg%3E") center / contain no-repeat; }
+.wordmark .it { background: none !important; color: inherit !important; transform: none !important; padding: 0 !important; box-shadow: none !important; border-radius: 0 !important; }
+.wordmark .it::after { display: none; }
+.wordmark { gap: 0 !important; }
+.wordmark::before { margin-right: .3em; }
+.wordmark .it { margin-left: .26em !important; }
