@@ -77,3 +77,10 @@ body.dkh .dlg input[type=time] { background: #121825; color: #F6EEE7; color-sche
 body.dkh .dlg input[type=time] { background: #140E0A; }
 .agrem { margin-bottom: 26px; }
 @media (max-width: 700px) { .agc:not(.today):not(:has(.agi)) { display: none; } .agc { min-height: 0; } }
+/* next lesson button on the last slide */
+.stage .nxl { position: absolute; right: 28px; bottom: 26px; z-index: 30; display: flex; align-items: center; gap: 16px; padding: 14px 16px 14px 24px; border: 0; border-radius: 999px; background: #B4532A; color: #fff; font: 600 22px/1.2 Inter, system-ui, sans-serif; cursor: pointer; box-shadow: 0 10px 30px rgba(30,20,16,.28); text-align: left; max-width: 640px; }
+.stage .nxl small { display: block; font-size: 14px; font-weight: 700; opacity: .8; text-transform: uppercase; letter-spacing: .06em; }
+.stage .nxl b { display: grid; place-items: center; width: 48px; height: 48px; flex: none; border-radius: 50%; background: rgba(255,255,255,.18); font-size: 34px; line-height: 1; padding-bottom: 4px; }
+.stage .nxl:hover { background: #963F1C; }
+.stage .nxl.pulse { animation: nxlp .7s ease 2; }
+@keyframes nxlp { 50% { transform: scale(1.06); } }

@@ -18052,7 +18052,7 @@ function fit2(root) {
   else { const top = root.dataset.grow === "0" ? 1 : 1.3; while (z < top) { set(z + .04); if (over()) { set(z); break; } z += .04; } }
   root.classList.remove("measure"); root.dataset.z = z.toFixed(2);
 }
-function c2theme() { const c = $("#cls"); if (c) c.classList.toggle("lt", S.theme === "light"); const b = $('[data-act="theme"]'); if (b) b.textContent = S.theme === "light" ? "🌙" : "☀️"; }
+function c2theme() { const c = $("#cls"); if (c) c.classList.toggle("lt", S.theme === "light"); const b = $('[data-act="theme"]'); if (b) b.innerHTML = S.theme === "light" ? "🌙" : "☀️"; }
 
 /* curated photos (Pexels, free licence). Key → [chosen, alternative]. The teacher approves them on the proof page. */
 var XIMG = {
