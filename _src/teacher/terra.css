@@ -84,3 +84,7 @@ body.dkh .dlg input[type=time] { background: #140E0A; }
 .stage .nxl:hover { background: #963F1C; }
 .stage .nxl.pulse { animation: nxlp .7s ease 2; }
 @keyframes nxlp { 50% { transform: scale(1.06); } }
+/* toolkit button */
+.htop .kitb { width: auto; padding: 0 14px; gap: 8px; display: inline-flex; align-items: center; font-weight: 600; font-size: 14px; }
+.htop .kitb .kic, .cbar .kitb .kic { width: 20px; height: 20px; }
+@media (max-width: 700px) { .htop .kitb span { display: none; } .htop .kitb { padding: 0; width: 42px; justify-content: center; } }

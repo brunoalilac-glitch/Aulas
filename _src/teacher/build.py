@@ -23,11 +23,19 @@ def rgbwarm(m):
 head=re.sub(r'rgba\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*,', rgbwarm, head)
 head=head.replace('Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&','').replace('Figtree:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400','Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Fraunces:opsz,wght@9..144,500..800')
 head=head.replace('Bricolage Grotesque','Fraunces').replace('Figtree','Inter')
-theme=r('terra.css') if os.path.exists(os.path.join(D,'terra.css')) else ''
+theme=r('terra.css')+'\n'+r('kit.css')+'\n'+r('sala.css')
 fonts='<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500..800&family=Inter:wght@400;500;600;700;800&display=swap">'
 if theme: head=head.replace('</head>', '<style id="terra">\n'+theme+'\n</style></head>') if '</head>' in head else head+'<style id="terra">\n'+theme+'\n</style>'
 from patches import apply
 FAV=open(os.path.join(D,'favicon.uri')).read()
 head=re.sub(r'<link rel="(?:shortcut )?icon"[^>]*>','',head).replace('</head>','<link rel="icon" type="image/png" id="brand-favicon" href="'+FAV+'"></head>',1)
-out=head+'<script>'+apply(r('bundle.js'))+'\n'+r('agenda.js')+'\n'+r('nextlesson.js')+'</script>'+r('tail.html')
+B=apply(r('bundle.js'))
+KIT='\n'+r('icons.js')+'\n'+r('kit-data.js')+'\n'+r('kit.js')+'\n'+r('hooks.js')+'\n'+r('sala.js')
+out=head+'<script>'+B+'\n'+r('agenda.js')+'\n'+r('nextlesson.js')+KIT+'</script>'+r('tail.html')
+# student page: same lessons, no RPG art, no agenda
+SB='\n'.join(('const '+l.split(' = ',1)[0].split('const ',1)[1]+' = {};') if (l.startswith('const RPGART = ') or l.startswith('const HEROART = ') or l.startswith('const MONPIC = ')) else l for l in B.split('\n'))
+shead=head.replace('<title>','<title>',1)
+sala=shead+'<script>var SALA_BUILD=1, SALA_HASH=location.hash;\n'+SB+KIT+'</script>'+r('tail.html')
+sala=re.sub(r'<title>[^<]*</title>','<title>Start it · Class</title>',sala,1)
+open(os.path.join(D,'dist','sala.html'),'w').write(sala); print('sala',len(sala))
 os.makedirs(os.path.join(D,'dist'),exist_ok=True); open(os.path.join(D,'dist','index.html'),'w').write(out); print(len(out))
