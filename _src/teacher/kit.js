@@ -161,7 +161,7 @@ function kqDraw(reset, from) {
       if (el.classList.contains("chg")) el.animate([{ color: "var(--kac)" }, { color: "var(--kac)", offset: .7 }, {}], { duration: 1200 });
     } else if (!reset) {
       el.animate([{ transform: "translateY(-46px)", opacity: 0 }, { transform: "translateY(0)", opacity: 1 }], { duration: 620, delay: 260, easing: "cubic-bezier(.3,1.4,.5,1)", fill: "backwards" });
-    } else el.animate([{ opacity: 0, transform: "translateY(10px)" }, { opacity: 1, transform: "none" }], { duration: 420, delay: 40 * frag.indexOf(el), easing: ease, fill: "backwards" });
+    }
   });
   /* leaving words: fly into the word that takes their job, or drop away */
   if (!reset) leaving.forEach(c => {

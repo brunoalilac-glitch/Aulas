@@ -140,3 +140,6 @@ body.smob:not(.sala) .cbar .ttl { flex: none; max-width: 46vw; }
   .lc .tags { display: none; }
   .sgridh { grid-template-columns: 1fr 1fr !important; }
 }
+/* no flash when the content changes (tabs, slides, levels) */
+.w2, .sl { animation: none !important; }
+.lc.spc { animation: none !important; stroke: none; }
