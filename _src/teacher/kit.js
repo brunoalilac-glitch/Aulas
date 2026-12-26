@@ -1,8 +1,8 @@
 
 /* ================= TOOLKIT: verbs · questions in motion · numbers · alphabet · places (Dec 2026) =================
    Opens over anything (hub home, a lesson, the student page). Its own clicks and keys never reach the hub. */
-const TK = { sec: "verbs", verb: null, vt: "all", vcat: "all", vq: "", qp: 0, qe: 0, qm: "aff", n: 2026, nmode: "num", uk: false, pp: "in", quiz: false };
-const TK_SECS = [["verbs", "Verbs", "Verbos"], ["qs", "Questions", "Perguntas"], ["num", "Numbers", "Números"], ["abc", "Alphabet", "Alfabeto"], ["place", "Places", "Preposições"]];
+const TK = { th: 15, tm: 45, tquiz: false, tshow: false, sec: "verbs", verb: null, vt: "all", vcat: "all", vq: "", qp: 0, qe: 0, qm: "aff", n: 2026, nmode: "num", uk: false, pp: "in", quiz: false };
+const TK_SECS = [["verbs", "Verbs", "Verbos"], ["qs", "Questions", "Perguntas"], ["num", "Numbers", "Números"], ["time", "Time", "Horas"], ["abc", "Alphabet", "Alfabeto"], ["place", "Places", "Preposições"]];
 const kesc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 function kSay(t) { try { if (typeof say === "function") return say(t); const u = new SpeechSynthesisUtterance(t); u.lang = "en-US"; u.rate = .9; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) { } }
 const kSpk = (t, cls = "") => `<button class="ksp ${cls}" data-ksay="${kesc(t)}" title="Listen" aria-label="Listen">${kic("speaker-high")}</button>`;
@@ -25,16 +25,22 @@ const kitIsOpen = () => !!document.querySelector("#kit.on");
 
 function kitRender(first) {
   const el = document.getElementById("kit"); if (!el) return;
-  const body = { verbs: kvView, qs: kqView, num: knView, abc: kaView, place: kpView }[TK.sec]();
+  const keep = {}; [".knav", ".kqnav", ".kcats", ".kpwords"].forEach(q => { const e = el.querySelector(q); if (e) keep[q] = e.scrollLeft; });
+  const kb = el.querySelector("#kbody"), sameSec = el.dataset.sec === TK.sec; const top = kb ? kb.scrollTop : 0; el.dataset.sec = TK.sec;
+  const body = { verbs: kvView, qs: kqView, num: knView, time: ktView, abc: kaView, place: kpView }[TK.sec]();
   el.innerHTML = `<div class="kbar"><span class="kname">Toolkit</span>
       <nav class="knav">${TK_SECS.map(([k, en, pt], i) => `<button class="${k === TK.sec ? "on" : ""}" data-ksec="${k}"><i>0${i + 1}</i><span>${en}</span></button>`).join("")}</nav>
       <button class="kx" data-kclose aria-label="Close">${kic("x")}</button></div>
     <div class="kbody" id="kbody"><div class="kin kin-${TK.sec}">${body}</div></div>`;
+  Object.keys(keep).forEach(q => { const e = el.querySelector(q); if (e) e.scrollLeft = keep[q]; });
+  if (!(".knav" in keep) || TK.jump) { const nv = el.querySelector(".knav"), on = el.querySelector(".knav .on"); if (nv && on && (on.offsetLeft + on.offsetWidth > nv.scrollLeft + nv.clientWidth || on.offsetLeft < nv.scrollLeft)) nv.scrollLeft = on.offsetLeft - 16; }
+  if (sameSec && !TK.jump) { const b = el.querySelector("#kbody"); if (b) b.scrollTop = top; } TK.jump = false;
   kitAfter(first);
 }
 function kitAfter() {
   if (TK.sec === "qs") kqDraw(true);
   if (TK.sec === "place") kpDraw(true);
+  if (TK.sec === "time") ktDraw(true);
   if (TK.sec === "verbs" && TK.verb) kvAnimate();
 }
 
@@ -211,6 +217,55 @@ function knUpdate(speak) {
   if (speak) kSay(TK.nmode === "num" ? knWords(TK.n) : words.replace(/-/g, " "));
 }
 
+
+/* ================= TIME ================= */
+const ktH12 = h => KN_ONES[(h % 12) || 12];
+function ktDigital(h, m) { if (h === 0 && m === 0) return "It's midnight."; if (h === 12 && m === 0) return "It's noon."; return `It's ${ktH12(h)}${m === 0 ? " o'clock" : m < 10 ? " oh-" + KN_ONES[m] : " " + knWords(m)}.`; }
+function ktClassic(h, m) {
+  if (h === 0 && m === 0) return "It's midnight."; if (h === 12 && m === 0) return "It's noon.";
+  const nx = ktH12(h + 1), cur = ktH12(h), min = n => knWords(n) + (n % 5 ? (n === 1 ? " minute" : " minutes") : "");
+  if (m === 0) return `It's ${cur} o'clock.`; if (m === 15) return `It's a quarter past ${cur}.`; if (m === 30) return `It's half past ${cur}.`; if (m === 45) return `It's a quarter to ${nx}.`;
+  return m < 30 ? `It's ${min(m)} past ${cur}.` : `It's ${min(60 - m)} to ${nx}.`;
+}
+function ktPeriod(h) { return h >= 5 && h < 12 ? ["in the morning", "de manhã", "a.m."] : h >= 12 && h < 18 ? ["in the afternoon", "à tarde", "p.m."] : h >= 18 && h < 21 ? ["in the evening", "à noite (início)", "p.m."] : ["at night", "de madrugada / à noite", h < 12 ? "a.m." : "p.m."]; }
+function ktView() {
+  const ticks = Array.from({ length: 60 }, (_, i) => { const a = i * 6 * Math.PI / 180, r1 = i % 5 ? 92 : 86, r2 = 98; return `<line x1="${100 + r1 * Math.sin(a)}" y1="${100 - r1 * Math.cos(a)}" x2="${100 + r2 * Math.sin(a)}" y2="${100 - r2 * Math.cos(a)}" class="${i % 5 ? "kct" : "kct5"}"/>`; }).join("");
+  const nums = Array.from({ length: 12 }, (_, i) => { const n = i + 1, a = n * 30 * Math.PI / 180; return `<text x="${100 + 72 * Math.sin(a)}" y="${100 - 72 * Math.cos(a) + 6}" class="kcn">${n}</text>`; }).join("");
+  const sectors = `<path id="ktpast" class="ktsec past" d="M100,100 L100,4 A96,96 0 0 1 100,196 Z"/><path id="ktto" class="ktsec to" d="M100,100 L100,196 A96,96 0 0 1 100,4 Z"/>`;
+  return `<header class="khead"><h2>Time</h2><p>Two ways to say the time. Move the clock and listen to both.<span class="kpt">Dois jeitos de dizer as horas. Mexa no relógio e ouça os dois.</span></p></header>
+    <div class="kt2">
+      <div class="ktclock"><svg viewBox="0 0 200 200" class="ktsvg" aria-hidden="true"><circle cx="100" cy="100" r="99" class="kcface"/>${sectors}${ticks}${nums}
+        <text x="146" y="58" class="ktlab past">past</text><text x="40" y="150" class="ktlab to">to</text>
+        <g id="kthh" class="kthand"><line x1="100" y1="108" x2="100" y2="52" class="kth"/></g><g id="ktmm" class="kthand"><line x1="100" y1="112" x2="100" y2="22" class="ktm"/></g><circle cx="100" cy="100" r="4.5" class="kcdot"/></svg>
+        <div class="ktctl"><button class="klink" data-ktd="-60">−1 h</button><button class="klink" data-ktd="-5">−5 min</button><button class="klink" data-ktd="5">+5 min</button><button class="klink" data-ktd="60">+1 h</button></div></div>
+      <div class="ktread">
+        <div class="ktdig"><input id="ktin" type="time" value="${String(TK.th).padStart(2, "0")}:${String(TK.tm).padStart(2, "0")}" aria-label="Time"><span id="ktper" class="ktper"></span></div>
+        <div class="ktway"><span class="klab">The easy way<small>o jeito mais comum nos EUA</small></span><p id="ktd1"></p><button class="ksp big" data-ktsay="1" aria-label="Listen">${kic("speaker-high")}</button></div>
+        <div class="ktway"><span class="klab">The classic way<small>com past e to, muito usado no Reino Unido</small></span><p id="ktd2"></p><button class="ksp big" data-ktsay="2" aria-label="Listen">${kic("speaker-high")}</button></div>
+        <p class="knote" id="ktnote"></p>
+        <div class="kpctl" style="justify-content:flex-start"><button class="kbtn ghost" data-ktquiz>${kic("shuffle")} ${TK.tquiz ? "Next one" : "Quiz me"}</button>${TK.tquiz ? `<button class="klink" data-ktshow>${kic("eye")} Show the answer</button>` : ""}</div>
+      </div>
+    </div>`;
+}
+function ktDraw(first) {
+  const h = TK.th, m = TK.tm, mm = document.getElementById("ktmm"), hh = document.getElementById("kthh"); if (!mm) return;
+  const total = h * 60 + m; ktDraw.base = ktDraw.base == null || first ? total : ktDraw.base;
+  /* angles keep growing so the hands never spin backwards across 12 */
+  let turn = ktDraw.turn || 0; if (!first && ktDraw.last != null) { const d = total - ktDraw.last; if (d < -600) turn += 1440; if (d > 600) turn -= 1440; } ktDraw.turn = turn; ktDraw.last = total;
+  const T = total + turn, ma = T * 6, ha = T * .5;
+  [mm, hh].forEach(e => { if (first) { e.style.transition = "none"; void e.getBoundingClientRect(); setTimeout(() => e.style.transition = "", 30); } });
+  mm.style.transform = `rotate(${ma}deg)`; hh.style.transform = `rotate(${ha}deg)`;
+  const hide = TK.tquiz && !TK.tshow, per = ktPeriod(h);
+  document.getElementById("ktpast").classList.toggle("on", m > 0 && m <= 30); document.getElementById("ktto").classList.toggle("on", m > 30);
+  const d1 = document.getElementById("ktd1"), d2 = document.getElementById("ktd2"), n = document.getElementById("ktnote"), p = document.getElementById("ktper"), inp = document.getElementById("ktin");
+  if (inp && document.activeElement !== inp) inp.value = `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`;
+  inp.classList.toggle("khid", hide);
+  d1.innerHTML = hide ? `<span class="kblank">______</span>` : kesc(ktDigital(h, m)).replace(/^It's /, "It's <b>").replace(/\.$/, "</b>.");
+  d2.innerHTML = hide ? `<span class="kblank">______</span>` : kesc(ktClassic(h, m)).replace(/(past|to|o'clock|half|a quarter)/g, "<b>$1</b>");
+  p.textContent = hide ? "" : `${(h % 12) || 12}:${String(m).padStart(2, "0")} ${per[2]} · ${per[0]}`;
+  n.textContent = hide ? "What time is it? Say it in English, then check." : m === 0 ? "Hora cheia: o'clock. Meio-dia é noon, meia-noite é midnight." : m <= 30 ? "Até a meia hora, conta pra frente: minutos PAST a hora que passou." : "Depois da meia hora, conta o que falta: minutos TO a próxima hora.";
+}
+
 /* ================= ALPHABET ================= */
 function kaSplit(pt, en) {
   const n = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
@@ -300,10 +355,10 @@ function kitClick(e) {
   const t = e.target, c = s => t.closest(s);
   let b;
   if (c("[data-kclose]")) return kitClose();
-  if ((b = c("[data-ksec]"))) { TK.sec = b.dataset.ksec; TK.verb = null; TK.quiz = false; kitRender(); document.getElementById("kbody").scrollTop = 0; return; }
+  if ((b = c("[data-ksec]"))) { TK.sec = b.dataset.ksec; TK.verb = null; TK.quiz = false; TK.jump = true; kitRender(); document.getElementById("kbody").scrollTop = 0; return; }
   if ((b = c("[data-ksay]"))) return kSay(b.dataset.ksay);
   /* verbs */
-  if ((b = c("[data-kv]"))) { TK.verb = b.dataset.kv; kitRender(); document.getElementById("kbody").scrollTop = 0; return; }
+  if ((b = c("[data-kv]"))) { TK.verb = b.dataset.kv; TK.jump = true; kitRender(); document.getElementById("kbody").scrollTop = 0; return; }
   if (c("[data-kvback]")) { TK.verb = null; kitRender(); return; }
   if ((b = c("[data-kvt]"))) { TK.vt = b.dataset.kvt; kitRender(); return; }
   if ((b = c("[data-kvc]"))) { TK.vcat = b.dataset.kvc; kitRender(); return; }
@@ -324,6 +379,11 @@ function kitClick(e) {
   if ((b = c("[data-kfam]"))) return kaMorph([...document.querySelectorAll(`#kit .kf-${b.dataset.kfam} .kal`)]);
   if ((b = c("[data-kal]"))) return kaMorph([b]);
   if (c("[data-kspell]")) return kaSpell();
+  /* time */
+  if ((b = c("[data-ktd]"))) { let t = TK.th * 60 + TK.tm + +b.dataset.ktd; t = (t + 1440) % 1440; TK.th = Math.floor(t / 60); TK.tm = t % 60; TK.tshow = false; ktDraw(); return; }
+  if ((b = c("[data-ktsay]"))) { return kSay(b.dataset.ktsay === "1" ? ktDigital(TK.th, TK.tm) : ktClassic(TK.th, TK.tm)); }
+  if (c("[data-ktquiz]")) { const was = TK.tquiz; TK.tquiz = true; TK.tshow = false; TK.th = Math.floor(Math.random() * 24); TK.tm = [0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 7, 23, 38, 52][Math.floor(Math.random() * 16)]; if (!was) kitRender(); else ktDraw(); return; }
+  if (c("[data-ktshow]")) { TK.tshow = true; ktDraw(); kSay(ktClassic(TK.th, TK.tm)); return; }
   /* places */
   if ((b = c("[data-kpp]"))) {
     if (TK.quiz) { const ok = b.dataset.kpp === TK.pp; b.classList.add(ok ? "kok" : "kno"); setTimeout(() => b.classList.remove("kok", "kno"), 900); if (ok) { kpDraw.shown = true; kpDraw(); kSay(KP.find(r => r[0] === TK.pp)[2]); } return; }
@@ -347,6 +407,7 @@ function kitInput(e) {
   if (t.id === "kvq") { TK.vq = t.value; const pos = t.selectionStart; kitRender(); const i = document.getElementById("kvq"); i.focus(); i.setSelectionRange(pos, pos); return; }
   if (t.id === "knin") { const v = parseInt(t.value.replace(/\D/g, "").slice(0, 10) || "0", 10); TK.n = TK.nmode === "ord" ? Math.max(1, Math.min(v, 999)) : v; knUpdate(false); return; }
   if (t.id === "knuk") { TK.uk = t.checked; knUpdate(false); return; }
+  if (t.id === "ktin") { const m = /^(\d{1,2}):(\d{2})/.exec(t.value); if (m) { TK.th = +m[1] % 24; TK.tm = +m[2] % 60; TK.tshow = true; ktDraw(); } return; }
 }
 /* keys: Esc closes; nothing else leaks to the hub (← → would change the slide behind) */
 window.addEventListener("keydown", e => {

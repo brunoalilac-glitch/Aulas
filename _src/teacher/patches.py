@@ -17,6 +17,12 @@ P = [
   ('👥 My students', 'My students', 1),
   ('>▶</button>', '>' + PLAY + '</button>', None),
   ('▶ Open</button>', PLAY + ' Open</button>', 2),
+  ('<span class="new2">✨ ', '<span class="new2">', 1),
+  ('"<span>🎬 video</span>"', '"<span>video</span>"', 1),
+  ('"<span>📝 notes</span>"', '"<span>notes</span>"', 1),
+  ('<span>🚀 project</span>', '<span>project</span>', 1),
+  ('Open a class, share the tab, and press → to begin.', 'Open a class to present it, or share it with the class.', 1),
+  ('${AV ? `<img class="av" src="${AV}" alt="">` : ""}', '', 2),
 ]
 def apply(js):
     for a, b, n in P:

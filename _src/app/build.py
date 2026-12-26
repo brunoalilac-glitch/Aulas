@@ -20,9 +20,9 @@ head=re.sub(r'#[0-9a-fA-F]{6}\b', lambda m: warm(m.group(0)), head)
 head=re.sub(r'rgba\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*,', rgbwarm, head)
 head=head.replace('Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&','').replace('Figtree:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400','Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Fraunces:opsz,wght@9..144,500..800')
 head=head.replace('"Bricolage Grotesque"','Fraunces').replace('"Figtree"','Inter').replace('Bricolage Grotesque','Fraunces').replace('Figtree','Inter')
-head=head.replace('</head>','<style id="terra">\n'+r('terra.css')+'\n</style></head>') if '</head>' in head else head+'<style id="terra">\n'+r('terra.css')+'\n</style>'
+head=head.replace('</head>','<style id="terra">\n'+r('terra.css')+'\n'+r('kit.css')+'\n'+r('appkit.css')+'\n</style></head>') if '</head>' in head else head+'<style id="terra">\n'+r('terra.css')+'\n</style>'
 from patches import apply
 FAV=open(os.path.join(D,'favicon.uri')).read()
 head=re.sub(r'<link rel="(?:shortcut )?icon"[^>]*>','',head).replace('</head>','<link rel="icon" type="image/png" id="brand-favicon" href="'+FAV+'"></head>',1)
-out=head+'<script>'+apply(r('bundle.js'))+'</script>'+r('tail.html')
+out=head+'<script>'+r('icons.js')+'\n'+r('kit-data.js')+'\n'+r('kit.js')+'\n'+r('appkit.js')+'\nconst exShortA = id => { try { const c = exCode(id); return LVPT[NODE[id].lv] ? `${NODE[id].lv} · Lição ${c.mod}${c.letter}` : `Lição ${c.mod}${c.letter}`; } catch (e) { return id; } };\n'+apply(r('bundle.js'))+'</script>'+r('tail.html')
 open(os.path.join(D,'dist','index.html'),'w').write(out); print(len(out))

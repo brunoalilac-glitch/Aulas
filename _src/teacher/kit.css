@@ -289,3 +289,30 @@
 .kit .kpt::before, .kit .kpt::after { content: none; }
 .kit .kpt { display: block; font-style: italic; color: var(--kmut); font-size: .9em; margin-top: 4px; }
 .kit .khead h2, .kit .kvd-top h2 { font-family: Fraunces, Georgia, serif; }
+/* ---------- time ---------- */
+.kt2 { display: grid; grid-template-columns: minmax(260px, 420px) 1fr; gap: 48px; align-items: center; }
+.ktclock { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.ktsvg { width: 100%; max-width: 400px; display: block; }
+.kcface { fill: var(--kcard); stroke: var(--kink); stroke-width: 1.5; }
+.ktsec { fill: transparent; transition: fill .4s; }
+.ktsec.past.on { fill: rgba(47,93,80,.12); } .ktsec.to.on { fill: rgba(180,83,42,.12); }
+.kdark .ktsec.past.on { fill: rgba(134,187,168,.16); } .kdark .ktsec.to.on { fill: rgba(224,138,95,.16); }
+.ktlab { font: italic 600 11px Fraunces, Georgia, serif; text-anchor: middle; opacity: .55; }
+.ktlab.past { fill: var(--kmata); } .ktlab.to { fill: var(--kac); }
+.kct { stroke: var(--kmut); stroke-width: .8; } .kct5 { stroke: var(--kink); stroke-width: 2; }
+.kcn { font: 600 15px Fraunces, Georgia, serif; fill: var(--kink); text-anchor: middle; }
+.kthand { transform-origin: 100px 100px; transform-box: view-box; transition: transform .9s cubic-bezier(.3,1.15,.5,1); }
+.kth { stroke: var(--kink); stroke-width: 6; stroke-linecap: round; }
+.ktm { stroke: var(--kac); stroke-width: 3.5; stroke-linecap: round; }
+.kcdot { fill: var(--kink); }
+.ktctl { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+.ktdig { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+.ktdig input { font: 600 clamp(54px, 8vw, 92px)/1 Fraunces, Georgia, serif; letter-spacing: -.02em; color: var(--kink); background: none; border: 0; outline: 0; padding: 0; width: 5.4ch; font-variant-numeric: lining-nums; }
+.ktdig input::-webkit-calendar-picker-indicator { display: none; }
+.ktdig input.khid { color: transparent; }
+.ktper { font-size: 15px; font-weight: 600; color: var(--kmut); }
+.ktway { display: grid; grid-template-columns: 1fr auto; gap: 6px 16px; align-items: center; padding: 18px 0; border-top: 1px solid var(--krule); }
+.ktway .klab { grid-column: 1 / -1; }
+.ktway p { margin: 0; font: 500 clamp(24px, 3vw, 34px)/1.25 Fraunces, Georgia, serif; }
+.ktway p b { color: var(--kac); font-weight: 600; }
+@media (max-width: 760px) { .kt2 { grid-template-columns: 1fr; gap: 22px; } .ktsvg { max-width: 290px; } }

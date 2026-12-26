@@ -48,6 +48,14 @@ P = [
   ('t: "✨ Extra lessons"', 't: "Extra lessons"', None),
   # celebration burst: sober shapes instead of party emoji
   ('const EMOJI = ["🎉", "⭐", "🔥", "👏", "💯", "🥳", "✨", "🙌"];', 'const EMOJI = ["★", "✦", "●", "★", "✧", "◆"];', 1),
+  # Toolkit: button in the top bar, section on the home page
+  ('<button class="iconbtn setbtn" data-settings', '<button class="iconbtn kitbtn" data-kit aria-label="Toolkit" title="Toolkit: verbs, questions, numbers, alphabet, places">${kic("books")}</button><button class="iconbtn setbtn" data-settings', 1),
+  ('<footer class="foot">${WORDMARK(true)}<span>Your progress', '${appKitHome()}<footer class="foot">${WORDMARK(true)}<span>Your progress', 1),
+  # lesson names instead of internal keys (A1-1)
+  ('Continue: ${esc(last.id)} ${esc(last.title)}', 'Continue: ${esc(exShortA(last.id))} · ${esc(last.title)}', 1),
+  ('Start with lesson ${lvIds(L0)[0]}', 'Start: ${esc(exShortA(lvIds(L0)[0]))} · ${esc(NODE[lvIds(L0)[0]].title)}', 1),
+  ('<p class="mfrom">${esc(m.id)} · ${esc(m.title)}</p>', '<p class="mfrom">${esc(exShortA(m.id))} · ${esc(m.title)}</p>', 1),
+  ('return `Start it · ${id} ${n ? n.title : ""}`;', 'return `Start it · ${n ? n.title : ""}`;', 1),
 ]
 def apply(js):
     for a, b, n in P:

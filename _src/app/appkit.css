@@ -1,0 +1,19 @@
+/* toolkit in the app */
+.iconbtn.kitbtn svg.kic { width: 21px; height: 21px; }
+.akit { margin: 40px 0 10px; padding-top: 30px; border-top: 1px solid rgba(30,20,16,.12); }
+[data-theme="dark"] .akit { border-color: rgba(255,255,255,.12); }
+.akit-h { display: flex; align-items: baseline; gap: 18px; flex-wrap: wrap; margin-bottom: 10px; }
+.akit-h h2 { font: 600 34px/1 Fraunces, Georgia, serif; margin: 0; letter-spacing: -.02em; }
+.akit-h p { margin: 0; color: var(--muted, #7A6A5E); font-size: 15px; }
+.akit-h p span { font-style: italic; }
+.akit-l { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+.akit-l button { padding-right: 34px !important; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; text-align: left; padding: 16px 16px 14px; border-radius: 18px; border: 1px solid rgba(30,20,16,.1); background: var(--card, #FBF7F1); color: inherit; font: inherit; cursor: pointer; position: relative; transition: border-color .15s, transform .15s; }
+.akit-l button:hover { border-color: #B4532A; transform: translateY(-2px); }
+.akit-l i { font-style: normal; font-size: 11.5px; font-weight: 700; color: #B4532A; }
+.akit-l b { font: 600 22px/1.15 Fraunces, Georgia, serif; }
+.akit-l small { color: var(--muted, #7A6A5E); font-size: 13px; line-height: 1.35; }
+.akit-l .kic { position: absolute; right: 14px; top: 16px; width: 16px; height: 16px; opacity: .5; }
+@media (max-width: 900px) { .akit-l { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 520px) { .akit-l { grid-template-columns: 1fr; gap: 0; } .akit-l button { border-radius: 0; border-width: 0 0 1px; background: none; padding: 14px 2px; flex-direction: row; align-items: baseline; gap: 12px; } .akit-l b { min-width: 104px; font-size: 20px; } .akit-l .kic { top: 18px; right: 2px; } .akit-l button:hover { transform: none; } }
+/* speech bubble stays on screen on phones */
+@media (max-width: 560px) { .bubble { right: auto !important; left: 4px; top: 2% !important; max-width: 46% !important; } }

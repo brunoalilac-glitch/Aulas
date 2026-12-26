@@ -88,3 +88,55 @@ body.dkh .dlg input[type=time] { background: #140E0A; }
 .htop .kitb { width: auto; padding: 0 14px; gap: 8px; display: inline-flex; align-items: center; font-weight: 600; font-size: 14px; }
 .htop .kitb .kic, .cbar .kitb .kic { width: 20px; height: 20px; }
 @media (max-width: 700px) { .htop .kitb span { display: none; } .htop .kitb { padding: 0; width: 42px; justify-content: center; } }
+
+/* ================= quieter, more professional hub (Dec 2026) ================= */
+.hcard::after { display: none; }
+.hcard h1, .hcard p, .hcard .cont { max-width: none !important; }
+.hcard h1 { font-family: Fraunces, Georgia, serif; font-weight: 600; letter-spacing: -.02em; }
+.hcard .cont > span:first-child { display: none; }
+.hcard { min-height: 0 !important; display: flex; flex-direction: column; justify-content: center; }
+/* calmer card colours: the lesson colour stays, mixed into the Terra paper */
+.lc .pic { background: color-mix(in srgb, var(--sec) 26%, #EFE4D8) !important; }
+body.dkh .lc .pic { background: color-mix(in srgb, var(--sec) 30%, #241A14) !important; }
+.lc .pic::after { background: linear-gradient(180deg, rgba(0,0,0,0) 60%, rgba(0,0,0,.18)) !important; }
+.lc .pic img.emj, .lc .pic .imgph .ill { filter: saturate(.85); }
+.hplay { margin-top: 46px; padding-top: 30px; border-top: 1px solid var(--line); }
+body.dkh .hplay { border-color: #3A2C23; }
+.hplay-h { margin-bottom: 18px; }
+.hplay-h h2 { font: 600 34px/1 Fraunces, Georgia, serif; margin: 0 0 6px; letter-spacing: -.02em; }
+.hplay-h p { margin: 0; color: var(--mut); }
+.lvtabs { margin-top: 8px; }
+/* phones */
+@media (max-width: 700px) {
+  .htop { background: var(--bg) !important; padding: 10px 0; row-gap: 10px; }
+  body.dkh .htop { background: #17100C !important; }
+  .htop .search { order: 10; flex: 1 1 100%; }
+  .htop .ibtn { width: 40px; height: 40px; }
+  .hcard { padding: 22px 20px !important; border-radius: 20px; }
+  .hcard h1 { font-size: 28px !important; }
+  .hcard p { font-size: 15px; }
+  .hero { margin-top: 4px; }
+  .hplay-h h2 { font-size: 28px; }
+}
+/* teacher on a phone: the toolbar scrolls sideways instead of overflowing */
+body.smob:not(.sala) .cbar { overflow-x: auto; scrollbar-width: none; }
+body.smob:not(.sala) .cbar::-webkit-scrollbar { display: none; }
+body.smob:not(.sala) .cbar > * { flex: none; }
+body.smob:not(.sala) .cbar .ttl { flex: none; max-width: 46vw; }
+.lvt > span:first-child { display: none; }
+@media (max-width: 700px) {
+  .htop [data-act=keys] { display: none; }
+  .htop { gap: 8px; }
+  .lvtabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-left: -4px; padding: 2px 4px 6px; }
+  .lvtabs::-webkit-scrollbar { display: none; }
+  .lvt { flex: none; padding: 9px 13px; }
+  .lvt .prog { display: none; }
+  .lgrid { grid-template-columns: 1fr 1fr !important; gap: 10px; }
+  .lc .pic { height: 78px !important; }
+  .lc .pic img.emj, .lc .pic .ill { width: 46px !important; height: 46px !important; }
+  .lc .bd { padding: 10px 12px 12px; }
+  .lc .bd b { font-size: 15px; line-height: 1.25; }
+  .lc .bd small { font-size: 12.5px; }
+  .lc .tags { display: none; }
+  .sgridh { grid-template-columns: 1fr 1fr !important; }
+}

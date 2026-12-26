@@ -62,9 +62,9 @@ function shareBtn() {
 
 /* ---------------- shared wrappers ---------------- */
 const _sRender = renderSlide;
-renderSlide = function (q) { _sRender(q); try { if (SALA) salaAfterSlide(); else folPublish(); } catch (e) { console.error(e); } };
+renderSlide = function (q) { _sRender(q); try { if (SALA) salaAfterSlide(); else { folPublish(); flowAfterSlide(); } } catch (e) { console.error(e); } };
 const _sOpen = openClass;
-openClass = function (id, i) { _sOpen(id, i); try { if (SALA) salaAfterOpen(); else shareBtn(); } catch (e) { console.error(e); } };
+openClass = function (id, i) { _sOpen(id, i); try { if (SALA) salaAfterOpen(); else { shareBtn(); flowAfterOpen(); } } catch (e) { console.error(e); } };
 
 /* ================= student page ================= */
 const SF = { code: null, bi: 0, c: null, follow: true, last: null, sync: false };
@@ -83,28 +83,29 @@ if (SALA) {
   buildDeck = function (id) { return _bd(id).filter(s => s.type !== "c2song").map(s => s.type === "c2live" ? Object.assign({}, s, { t: "Quick quiz", label: "Quick quiz" }) : s); };
   RV2.c2live = s => { setTimeout(sqDraw, 0); return w2(s, `<div class="squiz" id="squiz"></div>`, { cls: "xlive" }); };
   render = function () { salaHome(); };
-  fit = function () { salaFit(); };
-  const _f2 = fit2; fit2 = function (root) { if (document.body.classList.contains("smob")) { if (root) root.style.setProperty("--z", "1"); return; } _f2(root); };
-  const _af = autoFit; autoFit = function (root) { if (document.body.classList.contains("smob")) return; _af(root); };
   const _go = go; go = function (i) { if (!SF.sync && SF.code && SF.follow && CUR && i !== CUR.i) { SF.follow = false; salaFolUI(); } _go(i); };
   window.addEventListener("hashchange", () => { const r = salaRoute(); if (r && (!CUR || CUR.id !== r.id)) openClass(r.id, r.i); });
 }
+/* phones (teacher and students): the slide becomes a page you scroll, with a bar at the bottom */
+fit = function () { salaFit(); };
+{ const _f2 = fit2; fit2 = function (root) { if (document.body.classList.contains("smob")) { if (root) root.style.setProperty("--z", "1"); return; } _f2(root); }; }
+{ const _af = autoFit; autoFit = function (root) { if (document.body.classList.contains("smob")) return; _af(root); }; }
 function salaMobile() { return innerWidth < 900 || innerHeight > innerWidth * 1.05; }
 function salaFit() {
   const sw = document.getElementById("sw"), st = document.getElementById("stage"); if (!sw || !st) return;
-  const mob = salaMobile(); document.body.classList.toggle("smob", mob);
+  const mob = salaMobile() && !(CUR && NODE[CUR.id] && NODE[CUR.id].special); document.body.classList.toggle("smob", mob);
   if (mob) {
     const W = 600, k = sw.clientWidth / W;
     st.style.transform = "none"; st.style.zoom = k; st.dataset.k = k;
     st.style.setProperty("--smh", Math.max(0, (sw.clientHeight - 4) / k) + "px");
   } else {
     st.style.zoom = ""; st.style.removeProperty("--smh");
-    const pad = 16, k = Math.min((sw.clientWidth - pad * 2) / 1280, (sw.clientHeight - pad * 2) / 720);
+    const cls = document.getElementById("cls"), pad = cls && cls.classList.contains("clean") ? 0 : 16, k = Math.min((sw.clientWidth - pad * 2) / 1280, (sw.clientHeight - pad * 2) / 720);
     st.style.transform = `translate(${-640 * k}px, ${-360 * k}px) scale(${k})`; st.dataset.k = k;
   }
 }
 let salaWasMob = null;
-if (SALA) window.addEventListener("resize", () => { const m = salaMobile(); if (CUR && m !== salaWasMob) { salaWasMob = m; renderSlide(true); } salaFit(); });
+window.addEventListener("resize", () => { const m = salaMobile(); if (CUR && m !== salaWasMob) { salaWasMob = m; renderSlide(true); } salaFit(); });
 
 function salaHome() {
   CUR = null; document.body.classList.remove("smob");
@@ -136,8 +137,12 @@ function salaAfterOpen() {
     const nx = bar.querySelector('[data-act="next"]');
     bar.insertAdjacentHTML("beforeend", `<button class="tb" data-stheme title="Light or dark">${kic(S.theme === "light" ? "moon" : "sun")}</button>`);
   }
+  flowAfterOpen(); salaFolUI(); salaAfterSlide();
+}
+function flowAfterOpen() {
+  const cls = document.getElementById("cls"); if (!cls) return;
   if (!document.getElementById("sbar")) cls.insertAdjacentHTML("beforeend", `<nav class="sbar" id="sbar"><button data-act="prev" aria-label="Previous">${kic("caret-left")}</button><div class="sbar-m"><b id="sbarc"></b><span id="sbars"></span></div><button data-act="next" aria-label="Next">${kic("caret-right")}</button></nav>`);
-  salaWasMob = salaMobile(); salaFit(); salaFolUI(); salaAfterSlide();
+  salaWasMob = salaMobile(); salaFit(); flowAfterSlide();
   const sw = document.getElementById("sw");
   if (sw && !sw.dataset.swipe) {
     sw.dataset.swipe = 1; let x0 = null, y0 = 0, t0 = 0;
@@ -145,13 +150,17 @@ function salaAfterOpen() {
     sw.addEventListener("touchend", e => { if (x0 == null) return; const t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0; x0 = null; if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.6 && Date.now() - t0 < 700) go(CUR.i + (dx < 0 ? 1 : -1)); }, { passive: true });
   }
 }
-function salaAfterSlide() {
+function flowAfterSlide() {
   const s = CUR && CUR.deck[CUR.i]; if (!s) return;
   salaFit();
-  const st = document.getElementById("stage"); if (st && document.body.classList.contains("smob")) { const sw = document.getElementById("sw"); if (sw) sw.scrollTop = 0; }
+  if (document.body.classList.contains("smob")) { const sw = document.getElementById("sw"); if (sw) sw.scrollTop = 0; }
   const c = document.getElementById("sbarc"), sp = document.getElementById("sbars");
   if (c) c.textContent = `${CUR.i + 1} / ${CUR.deck.length}`;
   if (sp) sp.textContent = typeof SEC !== "undefined" && SEC[s.sec] ? SEC[s.sec][0] : "";
+}
+function salaAfterSlide() {
+  const s = CUR && CUR.deck[CUR.i]; if (!s) return;
+  flowAfterSlide();
   const slide = document.getElementById("slide");
   /* gaps become boxes to type in */
   slide.querySelectorAll(".bl").forEach(bl => {
